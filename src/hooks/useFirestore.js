@@ -10,10 +10,13 @@ export function useWorkouts() {
 
   const fetchWorkouts = async () => {
     if (!user) return
-    const q = query(collection(db, 'workouts'), where('uid', '==', user.uid), orderBy('createdAt', 'desc'), limit(50))
-    const snap = await getDocs(q)
-    setWorkouts(snap.docs.map(d => ({ id: d.id, ...d.data() })))
-    setLoading(false)
+    try {
+      const q = query(collection(db, 'workouts'), where('uid', '==', user.uid), orderBy('createdAt', 'desc'), limit(50))
+      const snap = await getDocs(q)
+      setWorkouts(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+    } catch (e) {
+      console.error('fetchWorkouts:', e)
+    } finally { setLoading(false) }
   }
 
   useEffect(() => { fetchWorkouts() }, [user])
@@ -39,10 +42,13 @@ export function useCalories() {
 
   const fetchEntries = async () => {
     if (!user) return
-    const q = query(collection(db, 'calories'), where('uid', '==', user.uid), orderBy('createdAt', 'desc'), limit(100))
-    const snap = await getDocs(q)
-    setEntries(snap.docs.map(d => ({ id: d.id, ...d.data() })))
-    setLoading(false)
+    try {
+      const q = query(collection(db, 'calories'), where('uid', '==', user.uid), orderBy('createdAt', 'desc'), limit(100))
+      const snap = await getDocs(q)
+      setEntries(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+    } catch (e) {
+      console.error('fetchEntries:', e)
+    } finally { setLoading(false) }
   }
 
   useEffect(() => { fetchEntries() }, [user])
